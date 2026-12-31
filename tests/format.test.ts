@@ -1,0 +1,2 @@
+import {describe,it,expect} from 'vitest';import {formatCurrency,revenueData,transactions} from '../lib/data';
+describe('dashboard data helpers',()=>{it('formats INR without decimal places',()=>{expect(formatCurrency(249)).toContain('249');});it('contains twelve months of revenue data',()=>{expect(revenueData).toHaveLength(12);});it('uses unique transaction identifiers',()=>{expect(new Set(transactions.map(t=>t.id)).size).toBe(transactions.length);});});

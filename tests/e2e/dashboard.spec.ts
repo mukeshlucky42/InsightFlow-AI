@@ -1,0 +1,2 @@
+import {test,expect} from '@playwright/test';
+test('demo user can sign in and see dashboard',async({page})=>{await page.goto('/login');await page.getByLabel('Email address').fill('jordan@example.com');await page.getByLabel('Password').fill('demo-password');await page.getByRole('button',{name:/sign in/i}).click();await expect(page).toHaveURL(/dashboard/);await expect(page.getByText('Good afternoon, Jordan')).toBeVisible();});
